@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Lista de Insumos
+{% endblock titulo %}
+
+{% block contenido %}
+    <h1 style="text-align: center;">Lista de Insumos</h1>
+    <form action="{% url 'buscar_insumo' %}" method="post" id="form">
+        {% csrf_token %}
+        <table class="table">
+            <tr>
+                <td>{{ form.nombre }}</td>
+                <td>{{ form.codigo }}</td>
+                <td>{{ form.cantidad }}</td>
+                <td>{{ form.numero_lote }}</td>
+                <td>{{ form.fecha_caducidad }}</td>
+                <td>{{ form.proveedor }}</td>
+                <td>{{ form.tipo }}</td>
+                <td>
+                    <input class="btn btn-success" type="submit" value="Buscar">
+                    <input type="hidden" name="page" id="page" value="1">
+                </td>
+            </tr>
+        </table>
+    </form>
+    <form action="{% url 'eliminar_insumos' %}" method="post">
+        {% csrf_token %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" name="todos" id="todos"></th>
+                    <th>Nombre</th>
+                    <th>Código</th>
+                    <th>Cantidad</th>
+                    <th>Número de Lote</th>
+                    <th>Fecha de Caducidad</th>
+                    <th>Proveedor</th>
+                    <th>Tipo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="insumos-container">
+                {% for insumo in object_list %}
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="pk_list[]" value="{{ insumo.pk }}">
+                        </td>
+                        <td>{{ insumo.nombre }}</td>
+                        <td>{{ insumo.codigo }}</td>
+                        <td>{{ insumo.cantidad }}</td>
+                        <td>{{ insumo.numero_lote }}</td>
+                        <td>{{ insumo.fecha_caducidad }}</td>
+                        <td>{{ insumo.proveedor }}</td>
+                        <td>{{ insumo.tipo.nombre }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-primary" href="{% url 'editar_insumo' insumo.pk %}">
+                                Editar
+                            </a>
+                            <a class="btn btn-sm btn-danger" href="{% url 'eliminar_insumo' insumo.pk %}">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br>
+        <button class="btn btn-sm btn-warning" type="submit">Eliminar seleccionados</button>
+    </form>
+
+    <div id="pagination-loader" style="display: none;">
+        <p>Loading...</p>
+    </div>
+{% endblock contenido %}
+
+{% block scripts %}
+    <script>
+        function enviar(page) {
+            $("#page").val(page);
+            $("#form").submit();
+        }
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $("#todos").click(function () {
+                $('input:checkbox').not(this).prop('checked', this.checked);
+            });
+        });
+
+        var isLoading = false;
+        var nextPage = 2;
+
+        function loadMore() {
+            if (isLoading || nextPage === null) {
+                return;
+            }
+
+            isLoading = true;
+
+            var loader = document.getElementById('pagination-loader');
+            loader.style.display = 'block';
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', '?page=' + nextPage);
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    var response = xhr.responseText;
+
+                    var tempContainer = document.createElement('div');
+                    tempContainer.innerHTML = response;
+
+                    var tipoInsumosContainer = document.getElementById('tipo-insumos-container');
+                    var newTipoInsumos = tempContainer.querySelectorAll('#tipo-insumos-container tr');
+                    newTipoInsumos.forEach(function (tipoInsumo) {
+                        tipoInsumosContainer.appendChild(tipoInsumo);
+                    });
+
+                    var paginationLinks = tempContainer.querySelector('#pagination-links');
+                    if (paginationLinks) {
+                        document.getElementById('pagination-links').innerHTML = paginationLinks.innerHTML;
+                        nextPage++;
+                    } else {
+                        nextPage = null;
+                    }
+                }
+
+                loader.style.display = 'none';
+                isLoading = false;
+            };
+            xhr.send();
+        }
+
+        window.addEventListener('scroll', function () {
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+                loadMore();
+            }
+        });
+
+        loadMore();
+    </script>
+{% endblock scripts %}

@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Lista de Usuarios
+{% endblock titulo %}
+
+{% block contenido %}
+  <h1 style="text-align: center;">Lista de Usuarios</h1>
+  <form action="{% url 'buscar_usuario' %}" method="post" id="form">
+    {% csrf_token %}
+    <table class="table">
+      <tr>
+        <td>{{ form.username }}</td>
+        <td>{{ form.first_name }}</td>
+        <td>{{ form.last_name }}</td>
+        <td>{{ form.email }}</td>
+        <td>{{ form.image }}</td>
+        <td>
+          <input class="btn btn-success" type="submit" value="Buscar">
+          <input type="hidden" name="page" id="page" value="1">
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <form action="{% url 'asignar_grupos' %}" method="post" id="asignar-grupos-form">
+    {% csrf_token %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" name="todos" id="todos"></th>
+          <th>Username</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Image</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="usuarios-container">
+        {% for usuario in object_list %}
+        <tr>
+          <td>
+            <input type="checkbox" name="pk_list[]" value="{{ usuario.pk }}">
+          </td>
+          <td>{{ usuario.username }}</td>
+          <td>{{ usuario.first_name }}</td>
+          <td>{{ usuario.last_name }}</td>
+          <td>{{ usuario.email }}</td>
+          <td>
+            {% if usuario.image %}
+            <img src="{{ usuario.image.url }}" alt="{{ usuario.username }}" width="50" height="50">
+            {% else %}
+            Sin imagen
+            {% endif %}
+          </td>
+          <td>
+            <a class="btn btn-sm btn-primary" href="{% url 'editar_usuario' usuario.id %}">Editar</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'eliminar_usuario' usuario.id %}">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <br>
+    <select name="grupo">
+      {% for grupo in grupos %}
+      <option value="{{ grupo.id }}">{{ grupo.name }}</option>
+      {% endfor %}
+    </select>
+    <br>  
+    <br>  
+    <button class="btn btn-sm btn-success" type="submit">Asignar grupos</button>
+  </form>
+
+  <div id="pagination-loader" style="display: none;">
+    <p>Loading...</p>
+  </div>
+
+  <div id="pagination-links">
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}" class="load-more">Cargar más</a>
+    {% endif %}
+  </div>
+
+{% endblock contenido %}
+
+{% block scripts %}
+
+<script>
+  $(document).ready(function() {
+    $("#todos").click(function() {
+      $('input:checkbox').not(this).prop('checked', this.checked);
+    });
+
+    $("#asignar-grupos-form").submit(function(event) {
+      event.preventDefault();
+      var form = $(this);
+      var checkboxes = form.find('input[name="pk_list[]"]:checked');
+
+      if (checkboxes.length > 0) {
+        var confirmation = confirm('¿Estás seguro de que deseas asignar los grupos a los usuarios seleccionados?');
+        if (confirmation) {
+          form.off('submit').submit();
+        }
+      } else {
+        alert('Por favor, selecciona al menos un usuario para asignar grupos.');
+      }
+    });
+  });
+</script>
+
+<script>
+  $(document).ready(function() {
+    $("#todos").click(function() {
+      $('input:checkbox').not(this).prop('checked', this.checked);
+    });
+
+    $("#eliminar-usuarios-form").submit(function(event) {
+      event.preventDefault();
+      var form = $(this);
+      var checkboxes = form.find('input[name="pk_list[]"]:checked');
+
+      if (checkboxes.length > 0) {
+        var confirmation = confirm('¿Estás seguro de que deseas eliminar los usuarios seleccionados?');
+        if (confirmation) {
+          form.off('submit').submit();
+        }
+      } else {
+        alert('Por favor, selecciona al menos un usuario para eliminar.');
+      }
+    });
+  });
+
+  var isLoading = false;
+
+  function loadMore() {
+    if (isLoading) {
+      return;
+    }
+
+    var loader = document.getElementById('pagination-loader');
+    loader.style.display = 'block';
+
+    var link = document.querySelector('.load-more');
+    link.style.display = 'none';
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', link.href);
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        var response = xhr.responseText;
+
+        var tempContainer = document.createElement('div');
+        tempContainer.innerHTML = response;
+
+        var usuariosContainer = document.getElementById('usuarios-container');
+        var newUsuarios = tempContainer.querySelectorAll('#usuarios-container tr');
+        newUsuarios.forEach(function (usuario) {
+          usuariosContainer.appendChild(usuario);
+        });
+
+        var newLink = tempContainer.querySelector('.load-more');
+        if (newLink) {
+          link.href = newLink.href;
+          link.style.display = 'block';
+        } else {
+          link.remove();
+        }
+      }
+
+      loader.style.display = 'none';
+      isLoading = false;
+    };
+    xhr.send();
+
+    isLoading = true;
+  }
+
+  window.addEventListener('scroll', function () {
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+      loadMore();
+    }
+  });
+
+  loadMore();
+</script>
+{% endblock scripts %}
