@@ -4,7 +4,7 @@ RUN apt-get update
 RUN apt-get install apache2 python3 python3-pip libmariadb-dev \
     libapache2-mod-wsgi-py3 python-dev openssh-client \
     python3-cffi python3-brotli libpango-1.0-0 libpangoft2-1.0-0 \
-    libjpeg-dev libopenjp2-7-dev libffi-dev -y
+    libjpeg-dev libopenjp2-7-dev libffi-dev -y pkg-config -y
 
 # Configure timezone
 ENV TZ=America/Mexico_City

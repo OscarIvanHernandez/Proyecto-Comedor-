@@ -18137,6 +18137,10 @@ fieldset:disabled .swal2-modal .swal2-buttonswrapper .swal2-styled,
   margin-top: auto !important;
 }
 
+.sidebar-color {
+  background-color: #2F3E59;
+}
+
 .me-0,
 .rtl .navbar .navbar-menu-wrapper .navbar-nav .nav-item.dropdown .navbar-dropdown .dropdown-item i,
 .rtl .settings-panel .sidebar-bg-options .rounded-circle,

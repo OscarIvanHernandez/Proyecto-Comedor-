@@ -27,7 +27,7 @@
   <!-- inject:css -->
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
   <!-- endinject -->
-  <link rel="shortcut icon" href="{% static 'img/logo.png' %}" />
+  <link rel="shortcut icon" href="{% static 'img/saus1.png' %}" />
 </head>
 
 <body>
@@ -40,7 +40,7 @@
       </div>
       <div>
         <a class="navbar-brand brand-logo" href="{% url 'bienvenida' %}">
-          <img src="{% static 'img/logo.png' %}" alt="logo" />
+          <img src="{% static 'img/saus1.png' %}" alt="logo" />
         </a>
       </div>
     </div>
@@ -122,11 +122,11 @@
       <div id="theme-settings" class="settings-panel">
         <i class="settings-close ti-close"></i>
         <p class="settings-heading">SIDEBAR SKINS</p>
-        <div class="sidebar-bg-options selected" id="sidebar-light-theme">
+        <div class="sidebar-bg-options" id="sidebar-light-theme">
           <div class="img-ss rounded-circle bg-light border me-3"></div>
           Light
         </div>
-        <div class="sidebar-bg-options" id="sidebar-dark-theme">
+        <div class="sidebar-bg-options selected" id="sidebar-dark-theme">
           <div class="img-ss rounded-circle bg-dark border me-3"></div>
           Dark
         </div>
@@ -149,7 +149,7 @@
       </div>
     </div>
 
-    <nav class="sidebar sidebar-offcanvas " id="sidebar">
+    <nav class="sidebar sidebar-offcanvas" id="sidebar" style="background-color: #2F3E59;">
       <ul class="nav">
         <li class="nav-item">
           <a class="nav-link" href="{% url 'bienvenida' %}">
@@ -158,7 +158,6 @@
           </a>
         </li>
 
-        {% if 'Administradores' in grupos_usuario or 'Chef' in grupos_usuario %}
         <li class="nav-item">
           <a class="nav-link" data-bs-toggle="collapse" href="#recetas" aria-expanded="false" aria-controls="recetas">
             <i class="menu-icon mdi mdi-card-text-outline"></i>
@@ -174,9 +173,7 @@
             </ul>
           </div>
         </li>
-        {% endif %}
 
-        {% if 'Administradores' in grupos_usuario or 'Almacenista' in grupos_usuario %}
         <li class="nav-item">
           <a class="nav-link" data-bs-toggle="collapse" href="#tipo_insumo" aria-expanded="false"
             aria-controls="tipo_insumo">
@@ -193,9 +190,7 @@
             </ul>
           </div>
         </li>
-        {% endif %}
 
-        {% if 'Administradores' in grupos_usuario or 'Almacenista' in grupos_usuario %}
         <li class="nav-item">
           <a class="nav-link" data-bs-toggle="collapse" href="#insumo" aria-expanded="false" aria-controls="insumo">
             <i class="menu-icon mdi mdi-card-text-outline"></i>
@@ -211,9 +206,7 @@
             </ul>
           </div>
         </li>
-        {% endif %}
 
-        {% if 'Administradores' in grupos_usuario %}
         <li class="nav-item">
           <a class="nav-link" data-bs-toggle="collapse" href="#usuario" aria-expanded="false" aria-controls="usuario">
             <i class="menu-icon mdi mdi-card-text-outline"></i>
@@ -232,7 +225,6 @@
             </ul>
           </div>
         </li>
-        {% endif %}
 
 
       </ul>
