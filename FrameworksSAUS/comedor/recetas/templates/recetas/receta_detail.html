@@ -26,14 +26,14 @@ Catálogo de recetas
         <strong>
             <h5>Ingredientes:</h5>
         </strong> 
-        {{ receta.ingredientes }}
+        {{ receta.ingredientes|linebreaks }}
     </p>
     <br>
     <p>
         <strong>
             <h5>Instrucciones:</h5>
         </strong> 
-        {{ receta.instrucciones }}
+        {{ receta.instrucciones|linebreaks }}
     </p>
     <br>
     {% if receta.imagen %}
