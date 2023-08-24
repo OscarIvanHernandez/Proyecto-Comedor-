@@ -31,6 +31,11 @@
       $(".sidebar-bg-options").removeClass("selected");
       $(this).addClass("selected");
     });
+    $(".sidebar-bg-options").each(function() {
+      if ($(this).hasClass("selected")) {
+        $(this).trigger("click");
+      }
+    });
 
 
     //Navbar Backgrounds

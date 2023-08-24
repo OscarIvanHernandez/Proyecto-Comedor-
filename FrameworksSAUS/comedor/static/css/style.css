@@ -18137,10 +18137,6 @@ fieldset:disabled .swal2-modal .swal2-buttonswrapper .swal2-styled,
   margin-top: auto !important;
 }
 
-.sidebar-color {
-  background-color: #2F3E59;
-}
-
 .me-0,
 .rtl .navbar .navbar-menu-wrapper .navbar-nav .nav-item.dropdown .navbar-dropdown .dropdown-item i,
 .rtl .settings-panel .sidebar-bg-options .rounded-circle,
@@ -18689,7 +18685,8 @@ fieldset:disabled .swal2-modal .swal2-buttonswrapper .swal2-styled,
 .bg-dark,
 .settings-panel .color-tiles .tiles.dark {
   --bs-bg-opacity: 1;
-  background-color: rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important;
+  background-color: rgba(47, 62, 89, var(--bs-bg-opacity)) !important;
+  /* rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important; */
 }
 
 .bg-black {
@@ -32592,7 +32589,7 @@ div.tagsinput span.tag a {
 }
 
 .sidebar-dark .sidebar {
-  background: #232227;
+  background: #2F3E59;
 }
 
 .sidebar-dark .sidebar .nav .nav-item .nav-link {
@@ -32659,12 +32656,12 @@ div.tagsinput span.tag a {
 }
 
 .sidebar-dark .sidebar .nav:not(.sub-menu)>.nav-item .nav-link[aria-expanded="true"] {
-  background: #1a1f26;
+  background: #2F3E59;
   color: #ffffff;
 }
 
 .sidebar-dark .sidebar .nav.sub-menu {
-  background: #1a1f26;
+  background: #2F3E59;
 }
 
 .sidebar-dark .sidebar .nav.sub-menu .nav-item .nav-link {
@@ -32735,7 +32732,7 @@ div.tagsinput span.tag a {
 }
 
 .sidebar-dark .navbar .navbar-brand-wrapper {
-  background: #232227;
+  background: #2F3E59;
 }
 
 @media (max-width: 991px) {
@@ -35051,7 +35048,7 @@ div.tagsinput span.tag a {
 
   .sidebar-dark.sidebar-icon-only .sidebar .nav .nav-item.hover-open .collapse,
   .sidebar-dark.sidebar-icon-only .sidebar .nav .nav-item.hover-open .collapsing {
-    background: #232227;
+    background: #2F3E59;
   }
 
   .rtl.sidebar-icon-only .sidebar .nav .nav-item.hover-open .collapse,
@@ -35343,7 +35340,7 @@ div.tagsinput span.tag a {
   padding: 16px 0 13px 12px;
 }
 
-.settings-panel .sidebar-bg-options {
+.settings-panel .sidebar-bg-options { 
   padding: 13px 35px;
   display: -webkit-flex;
   display: flex;
