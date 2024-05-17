@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    <!-- Catálogo de recetas -->
+{% endblock titulo %}
+
+{% block contenido %}
+    <h1 style="text-align: center;">
+        Catálogo de Recepciones
+    </h1>
+
+    <form class="form navbar-search"
+        action="{% url 'buscar_recepcion' %}" method="post" id="form">
+        {% csrf_token %}
+
+        <table class="table">
+            <tr>
+                <td>
+                    <input type="checkbox" name="todos" id="todos">
+                </td>
+                <td>{{form.dia}}</td>
+                <td>{{form.hora}}</td>
+                <td>{{form.responsable}}</td>
+                <td>
+                    <input class="btn button-default" type="submit" value="Buscar">
+                    <input type="hidden" name="page" id="page" value="1">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <form action="{% url 'eliminar_todas' %}" method="post">
+        {% csrf_token %}
+        <div id="recepciones-container" class="recipe-cards-container">
+            {% for recepcion in page_obj %}
+            <div class="recipe-card">
+                <div class="col-auto pr-3">
+                    <input type="checkbox" name="pk_list[]" value="{{ recepcion.id }}">
+                    <!---{% if receta.imagen %}
+                    <img class="img-lg rounded" src="{{ receta.imagen.url }}" alt="Foto de platillo">
+                    {% else %}
+                    <p>No hay imagen disponible</p>
+                    {% endif %}!-->
+                </div>
+                <h4>
+                    {{ recepcion.responsable }}
+                </h4>
+                <p>
+                    Fecha: {{ recepcion.dia }}dia {{ recepcion.hora }}hora
+                </p>
+                <div class="col-auto">
+                    <a class="btn button button-default btn-with-icon" href="{% url 'editar_recepcion' recepcion.id %}">
+                        Editar
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a class="btn button button-alert btn-with-icon" href="{% url 'eliminar_recepcion' recepcion.id %}">
+                        Eliminar
+                        <i class="fas fa-trash-alt"></i>
+                    </a>
+                    <a class="btn button button-secondary btn-with-icon" href="{% url 'recepcion_detail' recepcion.id %}">
+                        Detalle
+                        <i class="fas fa-eye"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button class="btn button button-alert btn-with-icon" type="submit">
+            <i class="fas fa-trash-alt"></i>
+            Eliminar seleccionados
+        </button>
+    </form>
+{% endblock contenido %}
+
+{% block scripts %}
+<script>
+    $(document).ready(function () {
+        $("#todos").click(function () {
+            $('input:checkbox').not(this).prop('checked', this.checked);
+        });
+    });
+</script>
+{% endblock scripts %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    <!-- {{accion}} receta -->
+{% endblock titulo %}
+    
+
+{% block contenido %}
+    <h1>{{accion}} recepcion</h1>
+    <form method="post" enctype="multipart/form-data" id="form">
+        {% csrf_token %}
+        {{form.as_p}}
+        <!-- Renderizar el formulario en línea -->
+        {% comment %} {{ formset_ingredientes.management_form }} {% endcomment %}
+        {% comment %} {% for formset_form in formset_ingredientes.forms %}
+            {{ formset_form.as_table }}
+        {% endfor %} {% endcomment %}
+        <div id="producto-extra">
+            <!-- Aquí se agregarán dinámicamente los campos de ingredientes -->
+        </div>
+        <button type="button" id="agregar-producto">Agregar Producto</button>
+        <button class="btn btn-block button-default" type="submit">
+           {% if accion == 'Nueva' %}
+                Agregar
+            {% else %}
+                Guardar
+           {% endif %} 
+        </button>
+    </form>
+{% endblock contenido %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('agregar-producto').addEventListener('click', function() {
+            var productosExtra = document.getElementById('producto-extra');
+            var divProducto = document.createElement('div');
+            divProducto.classList.add('producto');
+
+            // Buscar el select de recepciones dentro del formulario
+            var selectProductos = document.querySelector('select[name="productos"]');
+            var productosSeleccionados = document.querySelectorAll('.producto select');
+
+            // Remover las opciones ya seleccionadas
+            for (var i = 0; i < productosSeleccionados.length; i++) {
+                var opcionSeleccionada = productosSeleccionados[i].value;
+                for (var j = 0; j < selectProductos.options.length; j++) {
+                    if (selectProductos.options[j].value == opcionSeleccionada) {
+                        selectProductos.options[j].disabled = true;
+                        break;
+                    }
+                }
+            }
+
+            // Clonar el select de ingredientes
+            var nuevoSelectProductos = selectProductos.cloneNode(true);
+
+            // Restablecer opciones deshabilitadas
+            for (var i = 0; i < selectProductos.options.length; i++) {
+                selectProductos.options[i].disabled = false;
+            }
+
+            // Crear input de cantidad
+            // var inputCantidad = document.createElement('input');
+            // inputCantidad.type = 'number';
+            // inputCantidad.name = 'cantidad';
+            // inputCantidad.placeholder = 'Cantidad';
+
+            // Agregar select e input al div de ingrediente
+            divProducto.appendChild(nuevoSelectProductos);
+            // divProducto.appendChild(inputCantidad);
+
+            // Agregar div de ingrediente a ingredientes-extra
+            productosExtra.appendChild(divProducto);
+        });
+    });
+</script>
+{% endblock scripts %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<!-- Seleccionar Insumos de Limpieza-->
+{% endblock titulo %}
+
+{% block contenido %}
+<h1>
+  Seleccionar Insumos de limpieza a pedir
+</h1>
+<form method="post" id="form" action="{% url 'generar_reporte_pdf_limpieza' %}">
+  {% csrf_token %}
+  <div class="table-container">
+    <table class="table" id="navigableTable">
+      <thead>
+        <tr>
+          <th><input type="checkbox" name="todos" id="todos"></th>
+          <th>Nombre</th>
+          <th>Cantidad disponible</th>
+          <th>Cantidad a pedir</th>
+        </tr>
+      </thead>
+      <tbody id="insumos-container">
+        {% for insumo_limpieza in object_list %}
+        <tr>
+          <td>
+            <input type="checkbox" name="pk_list[]" value="{{ insumo_limpieza.pk }}">
+          </td>
+          <td>{{ insumo_limpieza.tipo_insumo_limpieza.nombre }}</td>
+          <td>{{ insumo_limpieza.cantidad }}</td>
+          <td>
+            <input type="number" name="cantidad_a_pedir_{{ insumo_limpieza.pk }}"
+              class="navigable-input" data-row="{{ forloop.counter }}"
+              data-col="3">
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <button type="submit" class="btn button-default btn-with-icon">
+    <i class="fas fa-file-alt"></i>
+    Generar Reporte
+  </button>
+</form>
+{% endblock contenido %}
+
+{% block scripts %}
+<script>
+        $(document).ready(function () {
+            $("#todos").click(function () {
+                $('input:checkbox').not(this).prop('checked', this.checked);
+            });
+        });
+    </script>
+{% endblock scripts %}

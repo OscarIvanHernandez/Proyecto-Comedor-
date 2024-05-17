@@ -1,0 +1,33 @@
+<form method="post">
+    {% csrf_token %}
+    <!-- Aquí puedes agregar campos de entrada para los datos del producto -->
+    <label for="proveedor">Proveedor:</label>
+    <input type="text" name="proveedor">
+    <!-- Agregar más campos según los atributos de Producto -->
+    
+    <button type="submit">Agregar Producto</button>
+</form>
+<script>
+    var contadorProductos = 0;
+
+    function agregarCampoProducto() {
+        contadorProductos++;
+        var contenedorProductos = document.getElementById('contenedor-productos');
+        var nuevoCampoProducto = document.createElement('div');
+        nuevoCampoProducto.innerHTML = `
+            <label for="proveedor_${contadorProductos}">Proveedor:</label>
+            <input type="text" name="proveedor_${contadorProductos}">
+            <!-- Agregar más campos según los atributos de Producto -->
+        `;
+        contenedorProductos.appendChild(nuevoCampoProducto);
+    }
+</script>
+
+<form method="post">
+    {% csrf_token %}
+    <div id="contenedor-productos">
+        <!-- Aquí se agregarán dinámicamente los campos de producto -->
+    </div>
+    <button type="button" onclick="agregarCampoProducto()">Agregar Producto</button>
+    <button type="submit">Guardar Recepción</button>
+</form>

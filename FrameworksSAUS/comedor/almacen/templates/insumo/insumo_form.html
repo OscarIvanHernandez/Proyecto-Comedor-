@@ -1,16 +1,20 @@
 {% extends 'base.html' %}
 
 {% block titulo %}
-    {{accion}} insumo
+    <!--
+        {{accion}} insumo
+    -->
 {% endblock titulo %}
     
 
 {% block contenido %}
-    <h1 style="text-align: center;">{{accion}} insumo</h1>
-    <form method="post" enctype="multipart/form-data">
+    <h1>
+        {{accion}} insumo
+    </h1>
+    <form method="post" enctype="multipart/form-data" id="form">
         {% csrf_token %}
         {{form.as_p}}
-        <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" type="submit">
+        <button class="btn button-default" type="submit">
            {% if accion == 'Nueva' %}
                 Agregar
             {% else %}

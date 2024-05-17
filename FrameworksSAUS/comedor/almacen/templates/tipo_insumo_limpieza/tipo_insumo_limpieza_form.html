@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<!--
+   {{accion}} tipo insumo de limpieza 
+-->
+{% endblock titulo %}
+    
+
+{% block contenido %}
+    <h1>
+        {{accion}} tipo insumo de limpieza
+    </h1>
+    <form method="post" enctype="multipart/form-data" id="form">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button class="btn button-default" type="submit">
+           {% if accion == 'Nuevo' %}
+                Agregar
+            {% else %}
+                Guardar
+           {% endif %} 
+        </button>
+    </form>
+{% endblock contenido %}

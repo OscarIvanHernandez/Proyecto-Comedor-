@@ -1,0 +1,59 @@
+/* Define CSS variables for color palette and other properties */
+
+:root {
+  /* Color variables */
+
+  --white-color: #fff;
+  --black-color: #000;
+  --green-color: #498a0c;
+  --dark-blue-color: #0071bd;
+  --orange-color: #ea7e00;
+  --red-color: #a81915;
+  --light-orange-color: #eca332;
+  --teal-color: #54c1aa;
+  --coral-color: #f25234;
+
+  /* Background and element colors */
+
+  --body-background: #f8f9fa;
+  --sidebar-background: var(--dark-blue-color);
+  --footer-background: var(--coral-color);
+  --navbar-background: var(--dark-blue-color);
+  --toggle-button-color: #fff;
+  --background-color: #c9c8c8;
+  --border-color: #dee2e6;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.container-fluid,
+.login-container {
+  height: 100%;
+}
+
+.login-container {
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+
+  text-align: center;
+
+  border-radius: 8px;
+  background-color: var(--white-color);
+  box-shadow: var(--shadow);
+}
+
+.login-container img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+.login-container h2 {
+  text-align: center;
+
+  color: var(--dark-blue-color);
+}
+
+.login-form {
+  margin-top: 20px;
+}

@@ -1,15 +1,23 @@
 {% extends 'base.html' %}
 
 {% block titulo %}
-    Eliminar receta
+    <!-- Eliminar receta -->
 {% endblock titulo %}
 
 {% block contenido %}
-    <form method="post">
+    <form method="post" id="form">
         {% csrf_token %}
-        <p>¿Estás seguro de querer eliminar la receta {{object.nombre}}?</p>
+        <h5>
+            ¿Estás seguro de querer eliminar la receta {{object.nombre}}?
+        </h5>
         {{form}}
-        <button  class="btn btn-danger" type="submit">Eliminar</button>
-        <a class="btn btn-warning" href="{% url 'lista_recetas' %}">Cancelar</a>
+        <button  class="btn button-alert btn-with-icon" type="submit">
+            <i class="fas fa-trash-alt"></i>
+            Eliminar
+        </button>
+        <a class="btn button-default btn-with-icon" href="{% url 'lista_recetas' %}">
+            <i class="fas fa-ban"></i>
+            Cancelar
+        </a>
     </form>
 {% endblock contenido %}

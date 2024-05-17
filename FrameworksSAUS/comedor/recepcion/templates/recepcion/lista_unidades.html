@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Unidades académicas
+{% endblock titulo %}
+
+{% block contenido %}
+<h1>Unidades académicas UAZ</h1>
+<a class="btn btn-primary" href="#">Nueva unidad</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Hora</th>
+            <th>Fecha</th>
+            <th>Responsable</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for unidad in unidades %}
+        <tr>
+            <td>{{unidad.id}}</td>
+            <td>{{unidad.fecha}}</td>
+            <td>{{unidad.hora}}</td>
+            <td>
+                <a class="btn btn-outline-danger btn-sm" href="#">Eliminar</a>
+                <a class="btn btn-outline-primary btn-sm" href="#">Editar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock contenido %}

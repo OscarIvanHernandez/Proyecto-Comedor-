@@ -12,6 +12,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('',Bienvenida.as_view(),name='bienvenida'),
     path('recetas/', include('recetas.urls')),
+    path('recepcion/', include('recepcion.urls')),
     path('almacen/', include('almacen.urls')),
     path('usuarios/', include('usuarios.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

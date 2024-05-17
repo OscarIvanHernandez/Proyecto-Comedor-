@@ -4,3 +4,5 @@ Pillow
 six
 djangorestframework==3.14.0
 django-weasyprint
+xhtml2pdf==0.2.6
+reportlab==3.6.1

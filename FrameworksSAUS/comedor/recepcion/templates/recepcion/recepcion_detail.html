@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    <!--
+        Catálogo de recetas
+    -->
+{% endblock titulo %}
+
+{% block contenido %}
+<div class="container-fluid">
+    <h1>{{ recepcion.id }}</h1>
+    
+    <h5>
+        Dia:
+    </h5>
+    {{ recepcion.dia }}
+        
+    <h5>
+        Hora:
+    </h5>
+    <p class="center">
+        {{ recepcion.hora }}hrs
+    </p>
+
+    <h5>
+        Responsable:
+    </h5>
+    <p class="center">
+        {{ recepcion.responsable }}hrs
+    </p>
+
+    <h5>
+        Productos:
+    </h5>
+    {{ recepcion.productos|linebreaks }}
+    {{recepcion.cantidad}}
+
+
+</div>
+{% endblock contenido %}
+
+{% block scripts %}
+{% endblock scripts %}

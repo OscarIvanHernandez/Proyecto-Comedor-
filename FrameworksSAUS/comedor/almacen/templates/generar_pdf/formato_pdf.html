@@ -1,0 +1,92 @@
+ {% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido de Insumos</title>
+    <style>
+          body {
+              font-family: 'Arial', sans-serif;
+              margin: 20px;
+          }
+
+          .container {
+              max-width: 800px;
+              margin: 0 auto;
+          }
+
+          .header {
+              text-align: center;
+              margin-bottom: 20px;
+          }
+
+          .header h3, .header h4, .header h5 {
+              margin: 5px 0;
+          }
+
+          .header img {
+              max-width: 100%;
+              height: auto;
+              margin-top: 10px;
+          }
+
+          .table-container {
+              margin-bottom: 20px;
+          }
+
+          table {
+              width: 100%;
+              border-collapse: collapse;
+              margin-top: 10px;
+          }
+
+          th, td {
+              border: 1px solid #dddddd;
+              text-align: left;
+              padding: 8px;
+          }
+
+          th {
+              background-color: #54c1aa;
+              text-align: center;
+              color: white  ;
+          }
+
+          hr {
+            color: #54c1aa;
+          }
+
+          .footer {
+              text-align: right;
+              margin-top: 20px;
+          }
+      </style>
+  </head>
+  <body>
+
+    <div class="container">
+
+      <div class="header">
+        <img src="{% static 'img/LogoSin.png' %}" alt>
+
+        <h2>Universidad Autónoma de Zacatecas</h2>
+        <p>Departamento de Comedores</p>
+        <hr>
+        <h3>"Francisco García Salinas"</h3>
+        <h4>Pedido de comedor</h4>
+        <p>Servicio de Alimentación Universitario Siglo XXI (Campus SXXI)</p>
+      </div>
+
+      {% block contenido %}
+
+      {% endblock contenido %}
+
+      <div class="footer">
+        <p>Fecha de Generación: {{ fecha_actual }}</p>
+      </div>
+
+    </div>
+  </body>
+</html>

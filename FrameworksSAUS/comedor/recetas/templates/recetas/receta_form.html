@@ -1,16 +1,25 @@
 {% extends 'base.html' %}
 
 {% block titulo %}
-    {{accion}} receta
+    <!-- {{accion}} receta -->
 {% endblock titulo %}
     
 
 {% block contenido %}
-    <h1 style="text-align: center;">{{accion}} receta</h1>
-    <form method="post" enctype="multipart/form-data">
+    <h1>{{accion}} receta</h1>
+    <form method="post" enctype="multipart/form-data" id="form">
         {% csrf_token %}
         {{form.as_p}}
-        <button class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn" type="submit">
+        <!-- Renderizar el formulario en línea -->
+        {% comment %} {{ formset_ingredientes.management_form }} {% endcomment %}
+        {% comment %} {% for formset_form in formset_ingredientes.forms %}
+            {{ formset_form.as_table }}
+        {% endfor %} {% endcomment %}
+        <div id="ingredientes-extra">
+            <!-- Aquí se agregarán dinámicamente los campos de ingredientes -->
+        </div>
+        <button type="button" id="agregar-ingrediente">Agregar Ingrediente</button>
+        <button class="btn btn-block button-default" type="submit">
            {% if accion == 'Nueva' %}
                 Agregar
             {% else %}
@@ -19,3 +28,51 @@
         </button>
     </form>
 {% endblock contenido %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('agregar-ingrediente').addEventListener('click', function() {
+            var ingredientesExtra = document.getElementById('ingredientes-extra');
+            var divIngrediente = document.createElement('div');
+            divIngrediente.classList.add('ingrediente');
+
+            // Buscar el select de ingredientes dentro del formulario
+            var selectIngredientes = document.querySelector('select[name="ingredientes"]');
+            var ingredientesSeleccionados = document.querySelectorAll('.ingrediente select');
+
+            // Remover las opciones ya seleccionadas
+            for (var i = 0; i < ingredientesSeleccionados.length; i++) {
+                var opcionSeleccionada = ingredientesSeleccionados[i].value;
+                for (var j = 0; j < selectIngredientes.options.length; j++) {
+                    if (selectIngredientes.options[j].value == opcionSeleccionada) {
+                        selectIngredientes.options[j].disabled = true;
+                        break;
+                    }
+                }
+            }
+
+            // Clonar el select de ingredientes
+            var nuevoSelectIngredientes = selectIngredientes.cloneNode(true);
+
+            // Restablecer opciones deshabilitadas
+            for (var i = 0; i < selectIngredientes.options.length; i++) {
+                selectIngredientes.options[i].disabled = false;
+            }
+
+            // Crear input de cantidad
+            var inputCantidad = document.createElement('input');
+            inputCantidad.type = 'number';
+            inputCantidad.name = 'cantidad';
+            inputCantidad.placeholder = 'Cantidad';
+
+            // Agregar select e input al div de ingrediente
+            divIngrediente.appendChild(nuevoSelectIngredientes);
+            divIngrediente.appendChild(inputCantidad);
+
+            // Agregar div de ingrediente a ingredientes-extra
+            ingredientesExtra.appendChild(divIngrediente);
+        });
+    });
+</script>
+{% endblock scripts %}

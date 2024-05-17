@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Recepción Semanal ?
+{% endblock titulo %}
+
+{% block contenido %}
+    <h1 style="text-align: center;">Recepción Semanal ?</h1>
+
+    
+    <div id="recepcionSemanal-container">
+        {% for recepcion in recepciones_semana %}
+        <div class="col-xl-auto col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col-auto pr-3">
+                            <input type="checkbox" name="pk_list[]" value="{{ recepcion.id }}">
+                            <!--{% if receta.imagen %}
+                            <img class="img-lg rounded" src="{{ receta.imagen.url }}" alt="Profile image">
+                            {% else %}
+                            <p>No hay imagen disponible</p>
+                            {% endif %}-->
+                        </div>
+                        <div class="col">
+                            <div class="card border shadow text-uppercase mb-3 " style ="text-align: center; font-size: 22px;"><!-- color: #8B4513;-->
+                                {{ recepcion.get_dia_display }}
+                            </div>
+                            <!-- 
+                            <div class="text-lg font-weight-bold text-primary mb-1" style ="font-size: 18px;">
+                                Turno
+                            </div>
+                            {% if receta.get_turno_display %}
+                            <div class="text-lg font-weight-bold mb-3" style ="font-size: 18px;">
+                                {{ receta.get_turno_display }}
+                            </div>
+                            {% else %}
+                            <p class="mb-3" style ="font-size: 18px;">Sin asignar</p>
+                            {% endif %}
+                            <div class="text-lg font-weight-bold text-success text-uppercase mb-1">
+                                {{ receta.nombre }}
+                            </div> -->
+                            <div class="text-lg font-weight-bold text-primary mb-1">
+                                Responsable:
+                            </div>
+                            <div class="h5 mb-0 text-xs font-weight-bold text-gray-800 responsable-recepcion">
+                                {{ recepcion.responsable }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    
+    <div id="pagination-loader" style="display: none;">
+        <p>Loading...</p>
+    </div>
+{% endblock contenido %}

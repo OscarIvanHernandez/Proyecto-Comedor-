@@ -9,4 +9,5 @@ urlpatterns = [
     path('eliminar/<int:pk>', views.EliminarReceta.as_view(), name='eliminar_receta'),
     path('buscar-receta', views.buscar_receta, name='buscar_receta'),
     path('eliminar-recetas/', views.eliminar_todas, name='eliminar_todas'),
+    path('menu-semanal/',views.menu_semanal, name='menu_semanal'),
 ]

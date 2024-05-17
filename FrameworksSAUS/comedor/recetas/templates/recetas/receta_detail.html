@@ -1,44 +1,40 @@
 {% extends 'base.html' %}
 
 {% block titulo %}
-Catálogo de recetas
+    <!--
+        Catálogo de recetas
+    -->
 {% endblock titulo %}
 
 {% block contenido %}
-<div>
-    <h1 style="text-align: center;">{{ receta.nombre }}</h1>
-    <br>
-    <p>
-        <strong>
-            <h5> Descripción:</h5>
-        </strong> 
-        {{ receta.descripcion }}
-    </p>
-    <br>
-    <p>
-        <strong>
-            <h5>Tiempo de preparación:</h5>
-        </strong> 
+<div class="container-fluid">
+    <h1>{{ receta.nombre }}</h1>
+    
+    {% if receta.imagen %}
+        <img src="{{ receta.imagen.url }}" alt="Foto de platillo" class="img_recipe">
+    {% endif %}
+    
+    <h5>
+        Descripción:
+    </h5>
+    {{ receta.descripcion }}
+        
+    <h5>
+        Tiempo de preparación:
+    </h5>
+    <p class="center">
         {{ receta.hora }}hrs {{ receta.minuto }}min
     </p>
-    <br>
-    <p>
-        <strong>
-            <h5>Ingredientes:</h5>
-        </strong> 
-        {{ receta.ingredientes|linebreaks }}
-    </p>
-    <br>
-    <p>
-        <strong>
-            <h5>Instrucciones:</h5>
-        </strong> 
-        {{ receta.instrucciones|linebreaks }}
-    </p>
-    <br>
-    {% if receta.imagen %}
-        <img src="{{ receta.imagen.url }}" alt="Foto de platillo" class="img-fluid rounded" style="width: 600px; max-height: 500px;">
-    {% endif %}
+    <h5>
+        Ingredientes:
+    </h5>
+    {{ receta.ingredientes|linebreaks }}
+    {{receta.cantidad}}
+    <h5>
+        Instrucciones:
+    </h5>
+    {{ receta.instrucciones|linebreaks }}
+
 </div>
 {% endblock contenido %}
 

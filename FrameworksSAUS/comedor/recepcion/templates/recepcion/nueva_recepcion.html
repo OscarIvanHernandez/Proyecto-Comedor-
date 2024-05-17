@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Nueva Recepción
+{% endblock titulo %}
+    
+
+{% block contenido %}
+    <h1 style="text-align: center;">Nueva Recepción</h1>
+    <form method="post" class="form">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button class="btn btn-success" type="submit">Agregar</button>
+        <a class="btn btn-warning" href="">Cancelar</a>
+    </form>
+
+{% endblock contenido %}

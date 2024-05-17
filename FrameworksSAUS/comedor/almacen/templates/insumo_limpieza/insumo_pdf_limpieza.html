@@ -1,0 +1,22 @@
+{% extends 'generar_pdf/formato_pdf.html' %}
+
+{% block contenido %}
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Insumo</th>
+                <th>Cantidad a pedir</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for insumo_limpieza in detalles_insumos_limpieza %}
+            <tr>
+                <td>{{ insumo_limpieza.nombre }}</td>
+                <td>{{ insumo_limpieza.cantidad_pedir }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock contenido %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    <!-- Lista de Tipo insumos de limpieza -->
+{% endblock titulo %}
+
+{% block contenido %}
+    <h1>Lista de tipo insumos de limpieza</h1>
+
+    <form action="{% url 'buscar_tipo_insumo_limpieza' %}" method="post" id="form">
+        {% csrf_token %}
+        <div class="table-container">
+            <table class="table">
+                <tr>
+                    <td>{{ form.nombre }}</td>
+                    <td>{{ form.unidad_medida }}</td>
+                    <td>
+                        <input class="btn button-default" type="submit" value="Buscar">
+                        <input type="hidden" name="page" id="page" value="1">
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+
+    <form method="post">
+        {% csrf_token %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" name="todos" id="todos"></th>
+                    <th>Nombre</th>
+                    <th>Unidad de medida</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tipo-insumos-container">
+                {% for tipo_insumo_limpieza in object_list %}
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="pk_list[]" value="{{ tipo_insumo_limpieza.pk }}">
+                        </td>
+                        <td>
+                            <a href="{% url 'buscar_insumo_limpieza_por_tipo' tipo_insumo_limpieza.pk %}" class="etiqueta-a">
+                                {{ tipo_insumo_limpieza.nombre }}
+                            </a>
+                        </td>
+                        <td>{{ tipo_insumo_limpieza.limite }}</td>
+                        <td>
+                            <a class="btn button button-default btn-with-icon" href="{% url 'editar_tipo_insumo_limpieza' pk=tipo_insumo_limpieza.pk %}">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a class="btn button button-alert btn-with-icon" href="{% url 'eliminar_tipo_insumo_limpieza' tipo_insumo_limpieza.pk %}">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <button class="btn button button-alert btn-with-icon" type="submit">
+            <i class="fas fa-trash-alt"></i>
+            Eliminar seleccionados
+        </button>
+    </form>
+
+{% endblock contenido %}
+
+{% block scripts %}
+    <script>
+        function enviar(page) {
+            $("#page").val(page);
+            $("#form").submit();
+        }
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $("#todos").click(function () {
+                $('input:checkbox').not(this).prop('checked', this.checked);
+            });
+        });
+    </script>
+{% endblock scripts %}
+

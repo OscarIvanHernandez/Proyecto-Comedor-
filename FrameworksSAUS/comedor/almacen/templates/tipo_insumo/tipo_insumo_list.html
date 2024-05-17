@@ -1,61 +1,76 @@
 {% extends 'base.html' %}
 
 {% block titulo %}
+    <!--
     Lista de Tipo insumos
+    -->
 {% endblock titulo %}
 
 {% block contenido %}
-    <h1 style="text-align: center;">Lista de tipo insumos</h1>
+    <h1>
+        Lista de tipo insumos
+    </h1>
+
     <form action="{% url 'buscar_tipo' %}" method="post" id="form">
         {% csrf_token %}
-        <table class="table">
-            <tr>
-                <td>{{ form.nombre }}</td>
-                <td>{{ form.unidad_medida }}</td>
-                <td>
-                    <input class="btn btn-success" type="submit" value="Buscar">
-                    <input type="hidden" name="page" id="page" value="1">
-                </td>
-            </tr>
-        </table>
-    </form>
-    <form>
-        {% csrf_token %}
-        <table class="table">
-            <thead>
+        <div class="table-container">
+            <table class="table">
                 <tr>
-                    <th><input type="checkbox" name="todos" id="todos"></th>
-                    <th>Nombre</th>
-                    <th>Unidad de medida</th>
-                    <th>Acciones</th>
+                    <td>{{ form.nombre }}</td>
+                    <td>{{ form.unidad_medida }}</td>
+                    <td>
+                        <input class="btn button-default" type="submit" value="Buscar">
+                        <input type="hidden" name="page" id="page" value="1">
+                    </td>
                 </tr>
-            </thead>
-            <tbody id="tipo-insumos-container">
-                {% for tipo_insumo in object_list %}
+            </table>
+        </div>
+    </form>
+
+    <form id="">
+        {% csrf_token %}
+        <div class="table-container">
+            <table class="table">
+                <thead>
                     <tr>
-                        <td>
-                            <input type="checkbox" name="pk_list[]" value="{{ tipo_insumo.pk }}">
-                        </td>
-                        <td>
-                            <a href="{% url 'buscar_insumo_por_tipo' tipo_insumo.pk %}">
-                                {{ tipo_insumo.nombre }}
-                            </a>
-                        </td>
-                        <td>{{ tipo_insumo.unidad_medida }}</td>
-                        <td>
-                            <a class="btn btn-sm btn-primary" href="{% url 'editar_tipo_insumo' tipo_insumo.id %}">
-                                Editar
-                            </a>
-                            <a class="btn btn-sm btn-danger" href="{% url 'eliminar_tipo_insumo' tipo_insumo.id %}">
-                                Eliminar
-                            </a>
-                        </td>
+                        <th><input type="checkbox" name="todos" id="todos"></th>
+                        <th>Nombre</th>
+                        <th>Unidad de medida</th>
+                        <th>Acciones</th>
                     </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        <br>
-        <button class="btn btn-sm btn-warning" type="submit">Eliminar seleccionados</button>
+                </thead>
+                <tbody id="tipo-insumos-container">
+                    {% for tipo_insumo in object_list %}
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="pk_list[]" value="{{ tipo_insumo.pk }}">
+                            </td>
+                            <td>
+                                <a href="{% url 'buscar_insumo_por_tipo' tipo_insumo.pk %}" class="etiqueta-a">
+                                    {{ tipo_insumo.nombre }}
+                                </a>
+                            </td>
+                            <td>
+                                {{ tipo_insumo.unidad_medida }}
+                            </td>
+                            <td>
+                                <a class="btn button button-default btn-with-icon" href="{% url 'editar_tipo_insumo' tipo_insumo.id %}">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a class="btn button button-alert btn-with-icon" href="{% url 'eliminar_tipo_insumo' tipo_insumo.id %}">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <button class="btn button button-alert btn-with-icon" type="submit">
+            <i class="fas fa-trash-alt"></i>
+            Eliminar seleccionados
+        </button>
     </form>
 
     <div id="pagination-loader" style="display: none;">

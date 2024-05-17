@@ -1,292 +1,233 @@
 {% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
-<head>
-  <!-- Required meta tags -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <title>
-    {% block titulo %}
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link
+      href="{% static 'css/fontawesome-free-6.5.1-web/css/fontawesome.css' %}"
+      rel="stylesheet">
+    <link href="{% static 'css/fontawesome-free-6.5.1-web/css/brands.css' %}"
+      rel="stylesheet">
+    <link href=" {% static 'css/fontawesome-free-6.5.1-web/css/solid.css' %}"
+      rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css\styles.css' %}">
+    <link rel="shortcut icon" href="{% static 'img\LogoCon.jpg' %}" />
+  
+    <title>Servicio de Alimentos</title>
+  </head>
 
-    {% endblock titulo %}
-  </title>
-  <!-- plugins:css -->
-  <link rel="stylesheet" href="{% static 'css/feather.css' %}">
-
-  <link rel="stylesheet" href="{% static 'css/materialdesignicons.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/themify-icons.css' %}">
-  <link rel="stylesheet" href="{% static 'css/typicons.css' %}">
-  <link rel="stylesheet" href="{% static 'css/simple-line-icons.css' %}">
-  <link rel="stylesheet" href="{% static 'css/vendor.bundle.base.css' %}">
-  <!-- endinject -->
-  <!-- Plugin css for this page -->
-  <link rel="stylesheet" href="{% static 'css/dataTables.bootstrap4.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/select.dataTables.min.css' %}">
-  <!-- End plugin css for this page -->
-  <!-- inject:css -->
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
-  <!-- endinject -->
-  <link rel="shortcut icon" href="{% static 'img/saus1.png' %}" />
-</head>
-
-<body>
-  <nav class="navbar default-layout col-lg-12 col-12 p-0 sticky-top d-flex align-items-top flex-row">
-    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
-      <div class="me-3">
-        <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-bs-toggle="minimize">
-          <span class="icon-menu"></span>
-        </button>
-      </div>
-      <div>
-        <a class="navbar-brand brand-logo" href="{% url 'bienvenida' %}">
-          <img src="{% static 'img/saus1.png' %}" alt="logo" />
-        </a>
-      </div>
-    </div>
-    <div class="navbar-menu-wrapper d-flex align-items-top" style="background-color: #957439;">
-      <ul class="navbar-nav">
-        <li class="nav-item font-weight-semibold d-none d-lg-block ms-0">
-          {% if request.user.is_authenticated %}
-          <h1 class="welcome-text text-white fw-bold">Usuario: <span class="text-black fw-bold">{{ request.user.username }}</span></h1>
-          {% endif %}
-        </li>
-      </ul>
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item d-none d-lg-block">
-          <div id="datepicker-popup" class="input-group date datepicker navbar-date-picker">
-            <span class="input-group-addon input-group-prepend border-right">
-              <span class="icon-calendar input-group-text calendar-icon"></span>
-            </span>
-            <input type="text" class="form-control">
+  <body>
+    <div id="wrapper" class="d-flex">
+      <!-- Sidebar -->
+      <nav id="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-container">
+            <a href="{% url 'bienvenida' %}">
+              <img src="{% static 'img/LogoSin.png' %}" alt="Logo" class="logo">
+            </a>
           </div>
-        </li>
-        <li class="nav-item">
-          <form class="search-form" action="#">
-            <i class="icon-search"></i>
-            <input type="search" class="form-control" placeholder="Search Here" title="Search here">
-          </form>
-        </li>
-        <li class="nav-item dropdown d-none d-lg-block user-dropdown">
-          <a class="nav-link" id="UserDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
-            {% if request.user.is_authenticated %}
-            <img class="img-xs rounded-circle" src="{% static 'img/default-avatar.png' %}" alt="Profile image">
-            {% else %}
-            <img class="img-xs rounded-circle" src="{% static 'img/default-avatar.png' %}" alt="Profile image">
-            {% endif %}
+          <a href="{% url 'bienvenida' %}">
+            <h3>SIANC</h3>
           </a>
-          <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">
-            <div class="dropdown-header text-center">
-              
-              {% if request.user.is_authenticated %}
-              {% if request.user.usuario %}
-              <img class="img-xs rounded-circle" src="{{ request.user.usuario.avatar.url }}" alt="Profile image">
-              {% else %}
-              <img class="img-xs rounded-circle" src="{% static 'img/default-avatar.png' %}" alt="Profile image">
-              {% endif %}
-              {% endif %}
+  
+        </div>
 
+        <ul class="nav nav-pills flex-column mb-auto">
+
+          <!-- Sección Home -->
+          <!-- Sección Home con icono de casa -->
+          <li class="mb-1">
+            <button class="btn btn-toggle align-items-center rounded collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#home-collapse" aria-expanded="true">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </button>
+            <div class="collapse show" id="home-collapse">
+              <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                <li><a href="{% url 'bienvenida' %}" class="rounded">Home</a></li>
+              </ul>
             </div>
-            {% if request.user.is_authenticated %}
-            <a class="dropdown-item" href="{% url 'editar_usuario' pk=request.user.pk %}">
-              <i class="dropdown-item-icon mdi mdi-account-outline text-primary me-2"></i>
-              Mi perfil
-              <span class="badge badge-pill badge-danger">1</span>
-            </a>
-            <a class="dropdown-item" href="{% url 'logout' %}">
-              <i class="dropdown-item-icon mdi mdi-power text-primary me-2"></i>
-              Cerrar Sesión
-            </a>
-            {% else %}
-            <a class="dropdown-item" href="{% url 'login' %}">
-              <i class="dropdown-item-icon mdi mdi-login text-primary me-2"></i>
-              Iniciar Sesión
-            </a>
-            {% endif %}
-          </div>
-        </li>
-      </ul>
-      <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button"
-        data-bs-toggle="offcanvas">
-        <span class="mdi mdi-menu"></span>
-      </button>
-    </div>
-  </nav>
+          </li>
 
+           <!-- Sección Recetas con icono de libro de recetas -->
+           <li class="mb-1">
+            <button class="btn btn-toggle align-items-center rounded collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#recetas-collapse" aria-expanded="false">
+              <i class="fas fa-book"></i>
+              <span>Recetas</span>
+            </button>
+            <div class="collapse" id="recetas-collapse">
+              <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                <!-- Agrega enlaces o acciones para Recetas aquí -->
+                <li><a href="{% url 'lista_recetas' %}" class="rounded">Cátalogo de Recetas</a></li>
+                <li><a href="{% url 'nueva_receta' %}" class="rounded">Nueva Receta</a></li>
+              </ul>
+            </div>
+          </li>
 
+          <!-- Sección Tipos Insumos con icono de caja -->
+          <li class="mb-1">
+            <button class="btn btn-toggle align-items-center rounded collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#tipos-insumos-collapse" aria-expanded="false">
+              <i class="fas fa-utensils"></i>
+              <span>Tipos de Insumos</span>
+            </button>
+            <div class="collapse" id="tipos-insumos-collapse">
+              <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                <!-- Agrega enlaces o acciones para Insumos aquí -->
+                <li><a href="{% url 'lista_tipo_insumo' %}" class="rounded">Cátalogo de Tipo de Insumos</a></li>
+                <li><a href="{% url 'nuevo_tipo_insumo' %}" class="rounded">Nuevo Tipo de Insumo</a></li>
+                <li><a href="{% url 'lista_tipo_insumo_limpieza' %}" class="rounded">Catálogo de Tipos de Insumo de limpieza</a></li>
+                <li><a href="{% url 'nuevo_tipo_insumo_limpieza' %}" class="rounded">Nuevo tipo de Insumo de limpieza</a></li>
+              </ul>
+            </div>
+          </li>
 
-  <div class="container-fluid page-body-wrapper mb-0">
+           <!-- Sección Insumos con icono de caja -->
+           <li class="mb-1">
+            <button class="btn btn-toggle align-items-center rounded collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#insumos-collapse" aria-expanded="false">
+              <i class="fas fa-box"></i>
+              <span>Insumos</span>
+            </button>
+            <div class="collapse" id="insumos-collapse">
+              <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                <!-- Agrega enlaces o acciones para Insumos aquí -->
+                <li><a href="{% url 'lista_insumo' %}" class="rounded">Catálogo de Insumos</a></li>
+                <li><a href="{% url 'nuevo_insumo' %}" class="rounded">Añadir nuevo Insumo</a></li>
+                <li><a href="{% url 'lista_insumo_limpieza' %}" class="rounded">Catálogo de Insumos de limpieza</a></li>
+                <li><a href="{% url 'nuevo_insumo_limpieza' %}" class="rounded">Nuevo Insumo de limpieza</a></li>
+              </ul>
+            </div>
+          </li>
 
-    <div class="theme-setting-wrapper">
-      <div id="settings-trigger"><i class="ti-settings"></i></div>
-      <div id="theme-settings" class="settings-panel">
-        <i class="settings-close ti-close"></i>
-        <p class="settings-heading">SIDEBAR SKINS</p>
-        <div class="sidebar-bg-options" id="sidebar-light-theme">
-          <div class="img-ss rounded-circle bg-light border me-3"></div>
-          Light
-        </div>
-        <div class="sidebar-bg-options selected" id="sidebar-dark-theme">
-          <div class="img-ss rounded-circle bg-dark border me-3"></div>
-          Dark
-        </div>
-        <p class="settings-heading mt-2">HEADER SKINS</p>
-        <div class="color-tiles mx-0 px-4">
-          <div class="tiles success"></div>
-          <div class="tiles warning"></div>
-          <div class="tiles danger"></div>
-          <div class="tiles info"></div>
-          <div class="tiles dark"></div>
-          <div class="tiles default"></div>
-        </div>
-      </div>
-    </div>
+          <!-- Sección Usuarios con icono de personas -->
+          <li class="mb-1">
+            <button class="btn btn-toggle align-items-center rounded collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#usuarios-collapse" aria-expanded="false">
+              <i class="fas fa-users"></i>
+              <span>Usuarios</span>
+            </button>
+            <div class="collapse" id="usuarios-collapse">
+              <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                <!-- Agrega enlaces o acciones para Usuarios aquí -->
+                <li><a href="{% url 'lista_usuarios' %}" class="rounded">Lista de usuarios</a></li>
+                <li><a href="{% url 'nuevo_usuario' %}" class="rounded">Crear nuevo Usuario</a></li>
+                <li><a href="{% url 'login' %}" class="rounded">Login</a></li>
+              </ul>
+            </div>
+          </li>
 
-    <!-- SIDEBAR MENU INTERACTIVO, MUESTRA LISTA y NUEVO -->
-    <div id="right-sidebar" class="settings-panel">
-      <i class="settings-close ti-close"></i>
-      <div class="tab-content" id="setting-content">
-      </div>
-    </div>
+          <!-- Sección Pedidos con icono de carrito de compras -->
+          <li class="mb-1">
+            <button class="btn btn-toggle align-items-center rounded collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#pedidos-collapse" aria-expanded="false">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Pedidos</span>
+            </button>
+            <div class="collapse" id="pedidos-collapse">
+              <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                <!-- Agrega enlaces o acciones para Pedidos aquí -->
+                <li><a href="{% url 'seleccionar_insumos' %}" class="rounded">Pedidos de Insumos</a></li>
+                <li><a href="{% url 'seleccionar_insumos_limpieza' %}" class="rounded">Pedidos de Insumos de Limpieza</a></li>
+              </ul>
+            </div>
+          </li>
 
-    <nav class="sidebar sidebar-offcanvas" id="sidebar">
-      <ul class="nav">
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'bienvenida' %}">
-            <i class="bi bi-three-dots-vertical"></i>
-            <span class="menu-title">Comedor SAUS</span>
-          </a>
-        </li>
+          <li class="mb-1">
+            <button class="btn btn-toggle align-items-center rounded collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#recepcion-collapse" aria-expanded="false">
+              <i class="fas fa-book"></i>
+              <span>Recepciones</span>
+            </button>
+            <div class="collapse" id="recepcion-collapse">
+              <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
+                <!-- Agrega enlaces o acciones para recepcion aquí -->
+                <li><a href="{% url 'lista_recepciones' %}" class="rounded">Lista Recepciones</a></li>
+                <li><a href="{% url 'nueva_recepcion' %}" class="rounded">Nueva Recepcion</a></li>
 
-        <li class="nav-item">
-          <a class="nav-link" data-bs-toggle="collapse" href="#recetas" aria-expanded="false" aria-controls="recetas">
-            <i class="menu-icon mdi mdi-card-text-outline"></i>
-            <span class="menu-title">Recetas</span>
-            <i class="menu-arrow"></i>
-          </a>
-          <div class="collapse" id="recetas">
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'lista_recetas' %}">Catálogo de Recetas</a></li>
-            </ul>
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'nueva_receta' %}">Añadir nueva receta</a></li>
-            </ul>
-          </div>
-        </li>
+                
+              </ul>
+            </div>
+          </li>
 
-        <li class="nav-item">
-          <a class="nav-link" data-bs-toggle="collapse" href="#tipo_insumo" aria-expanded="false"
-            aria-controls="tipo_insumo">
-            <i class="menu-icon mdi mdi-card-text-outline"></i>
-            <span class="menu-title">Tipo insumo</span>
-            <i class="menu-arrow"></i>
-          </a>
-          <div class="collapse" id="tipo_insumo">
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'lista_tipo_insumo' %}">Catálogo de tipos</a></li>
-            </ul>
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'nuevo_tipo_insumo' %}">Añadir nuevo tipo</a></li>
-            </ul>
-          </div>
-        </li>
+        </ul>
+      </nav>
 
-        <li class="nav-item">
-          <a class="nav-link" data-bs-toggle="collapse" href="#insumo" aria-expanded="false" aria-controls="insumo">
-            <i class="menu-icon mdi mdi-card-text-outline"></i>
-            <span class="menu-title">Insumo</span>
-            <i class="menu-arrow"></i>
-          </a>
-          <div class="collapse" id="insumo">
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'lista_insumo' %}">Catálogo de Insumos</a></li>
-            </ul>
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'nuevo_insumo' %}">Añadir nuevo insumo</a></li>
-            </ul>
-          </div>
-        </li>
+      <!-- Contenido de la página -->
+      <div id="content">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg">
+          <div class="container-fluid">
+            <button type="button" id="sidebarCollapse" class="btn button-third">
+              <i class="fas fa-bars"></i> <!-- Icono de "bars" -->
+            </button>
 
-        <li class="nav-item">
-          <a class="nav-link" data-bs-toggle="collapse" href="#usuario" aria-expanded="false" aria-controls="usuario">
-            <i class="menu-icon mdi mdi-card-text-outline"></i>
-            <span class="menu-title">Usuario</span>
-            <i class="menu-arrow"></i>
-          </a>
-          <div class="collapse" id="usuario">
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'lista_usuarios' %}">Lista de usuarios</a></li>
-            </ul>
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'nuevo_usuario' %}">Crear nuevo usaurio</a></li>
-            </ul>
-            <ul class="nav flex-column sub-menu">
-              <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
-            </ul>
-          </div>
-        </li>
+            {% block titulo %}
 
-
-      </ul>
-    </nav>
-
-    <div class="main-panel">
-      <div class="content-wrapper mt-0">
-        <div class="row">
-          <div class="col-sm-12">
-            <div class="home-tab">
-              <div class="d-sm-flex align-items-center justify-content-between border-bottom">
-                <ul class="nav nav-tabs" role="tablist">
+            {% endblock titulo %}
+            
+            <!-- Sección para la imagen de usuario y opciones -->
+            <div class="ml-auto navbar-user">
+              <div class="dropdown">
+                <img src="{% static 'img/profile-user.png' %}" alt="User Image"
+                  class="user-image" id="userDropdown" data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                <ul class="dropdown-menu dropdown-menu-end"
+                  aria-labelledby="userDropdown">
+                  <li><a class="dropdown-item" href="#"><i
+                        class="fa-solid fa-user"></i>
+                      Profile</a></li>
+                  <li><a class="dropdown-item" href="#"><i class="fas fa-cog"></i>
+                      Settings</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="{% url 'logout' %}"><i
+                        class="fas fa-sign-out-alt"></i>
+                      Logout</a></li>
                 </ul>
               </div>
             </div>
           </div>
+        </nav>
+
+        <div class="container-fluid">
+          <!-- Contenido de la página aquí -->
+          {% block contenido %}
+
+          {% endblock contenido %}
         </div>
 
-        {% block contenido %}
-
-        {% endblock contenido %}
+        <!-- Footer -->
+        <footer class="navbar text-white text-center py-2 active-footer">
+          <div class="container-fluid">
+            <p>&copy; 2023 Tu Empresa</p>
+          </div>
+        </footer>
 
       </div>
-
-      <footer class="footer">
-        <div class="d-sm-flex justify-content-center justify-content-sm-between">
-          <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Copyright © 2023. All rights
-            reserved.
-          </span>
-        </div>
-      </footer>
     </div>
-  </div>
-</body>
-<!-- container-scroller -->
 
-<!-- plugins:js -->
-<script src="{% static 'js/vendor.bundle.base.js' %}"></script>
-<!-- endinject -->
-<!-- Plugin js for this page -->
-<script src="{% static 'js/Chart.min.js' %}"></script>
-<script src="{% static 'js/bootstrap-datepicker.min.js' %}"></script>
-<script src="{% static 'js/progressbar.min.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.slim.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@2.1.3/marked.min.js"></script>
+    <script src="{% static 'js\scripts.js' %}"></script>
+    {% block scripts %}
 
-<!-- End plugin js for this page -->
-<!-- inject:js -->
-<script src="{% static 'js/off-canvas.js' %}"></script>
-<script src="{% static 'js/hoverable-collapse.js' %}"></script>
-<script src="{% static 'js/template.js' %}"></script>
-<script src="{% static 'js/settings.js' %}"></script>
-<script src="{% static 'js/todolist.js' %}"></script>
-<!-- endinject -->
-<!-- Custom js for this page-->
-<script src="{% static 'js/jquery.cookie.js' %}" type="text/javascript"></script>
-<script src="{% static 'js/dashboard.js' %}"></script>
-<script src="{% static 'js/Chart.roundedBarCharts.js' %}"></script>
-<script src="{% static 'js/funciones.js' %}"></script>
+    {% endblock scripts %}
 
-{% block scripts %}
-
-{% endblock scripts %}
-<!-- End custom js for this page-->
-</body>
+  </body>
 
 </html>
