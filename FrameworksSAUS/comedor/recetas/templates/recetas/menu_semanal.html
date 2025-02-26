@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Menús semanales
+{% endblock titulo %}
+
+{% block contenido %}
+<h1 style="text-align: center;">
+    Menús
+</h1>
+
+<!-- Botón para abrir el modal de creación de un nuevo menú semanal -->
+<form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100" method="post">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#menuModal">Agregar semana</button>
+    <br><br>
+
+    <!-- Iteración sobre los menús disponibles para mostrar cada uno en su propia sección -->
+    {% for menu in menus %}
+    <div class="week-container mb-4">
+        <h3>Semana del {{ menu.fecha_inicio }} - {{ menu.fecha_fin }}</h3>
+        <a class="btn btn-sm btn-danger" href="{% url 'eliminar_menu' menu.id %}">
+            Eliminar menú
+            </a>
+            <hr>
+        <!-- Mostrar recetas de la semana si existen -->
+        {% if menu.receta.all %}
+        <div class="recetas-container row">
+            {% for receta in menu.receta.all %}
+            <div class="col-xl-auto col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col-auto pr-3">
+                                {% if receta.imagen %}
+                                <img class="img-lg rounded" src="{{ receta.imagen.url }}" alt="Profile image">
+                                {% else %}
+                                <p>No hay imagen disponible</p>
+                                {% endif %}
+                            </div>
+                            <div class="col">
+                                <div class="text-lg font-weight-bold text-primary mb-1">
+                                    Receta:
+                                </div>
+                                <div class="text-lg font-weight-bold text-success text-uppercase mb-1">
+                                    {{ receta.nombre }}
+                                </div>
+                            </div>
+                            <!-- Botón para eliminar la receta del menú actual -->
+                            <div class="col-auto">
+                                <a class="btn btn-sm btn-danger" href="{% url 'eliminar_receta_menu' menu.id receta.id%}">
+                                    Eliminar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No hay recetas en esta semana.</p>
+        {% endif %}
+
+        <!-- Botones para agregar recetas o ver el menú en detalle -->
+        <a class="btn btn-primary btn-sm" href="{% url 'asociar_receta_menu' menu.id %}">Agregar receta</a>
+        <a class="btn btn-success btn-sm" href="{% url 'ver_menu_semanal' menu.id %}">Ver menú</a>
+    </div>
+    <hr>
+    <br><br>
+    
+    {% endfor %}
+
+</form>
+
+<!-- Modal para agregar un nuevo menú semanal -->
+<div class="modal fade" id="menuModal" tabindex="-1" aria-labelledby="menuModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="menuModalLabel">Nueva semana</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{% url 'nuevo_menu' %}" class="form" id="formNuevoMenu" method="post">
+                {% csrf_token %}
+                {{form.as_p}}  <!-- Renderizar formulario -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para asociar una receta a un menú -->
+<div class="modal fade" id="asociarRecetaModal" tabindex="-1" aria-labelledby="asociarRecetaModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="asociarRecetaModalLabel">Añadir receta</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{% url 'asociar_receta_menu' 0 %}" method="post" id="formAsociarReceta">
+                {% csrf_token %}
+                <input type="hidden" name="menu_id" id="menu_id" value="">
+                {{ form.as_p }}
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="pagination-loader" style="display: none;">
+    <p>Loading...</p>
+</div>
+{% endblock contenido %}
+
+{% block scripts %}
+<script>
+    // Manejo del formulario para crear un nuevo menú semanal
+    $("#formNuevoMenu").submit(function (e) {
+        e.preventDefault();
+        var form = $(this);
+        var url = form.attr("action");
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: form.serialize(),
+            success: function (data) {
+                console.log(data);
+                if (data.ok) {
+                    alert("Se ha creado un nuevo menú semanal correctamente.");
+                    location.reload();
+                } else {
+                    alert("Error al crear el menú semanal: " + data.error);
+                }
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+            }
+        });
+    });
+</script>
+
+<script>
+    // Manejo del formulario para asociar una receta al menú
+    $("#formAsociarReceta").submit(function (e) {
+        e.preventDefault();
+        var form = $(this);
+        var url = form.attr("action");
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: form.serialize(),
+            success: function (data) {
+                console.log(data);
+                if (data.ok) {
+                    alert("Receta añadida al menú correctamente.");
+                    location.reload();
+                } else {
+                    alert("Error al añadir receta al menú: " + data.error);
+                }
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+            }
+        });
+    });
+</script>
+
+<script>
+    // Configuración del modal para asociar recetas, estableciendo el ID del menú de forma dinámica
+    $("#asociarRecetaModal").on("show.bs.modal", function (event) {
+        var button = $(event.relatedTarget);
+        var menuId = button.data("menu-id");
+        $("#menu_id").val(menuId);
+        var form = $("#formAsociarReceta");
+        var url = "{% url 'asociar_receta_menu' 0 %}".replace("0", menuId);
+        form.attr("action", url);
+    });
+</script>
+{% endblock scripts %}

@@ -7,33 +7,69 @@
 {% endblock titulo %}
 
 {% block contenido %}
+<!-- Contenedor -->
 <div class="container-fluid">
-    <h1>{{ receta.nombre }}</h1>
-    
-    {% if receta.imagen %}
-        <img src="{{ receta.imagen.url }}" alt="Foto de platillo" class="img_recipe">
-    {% endif %}
-    
-    <h5>
-        Descripción:
-    </h5>
-    {{ receta.descripcion }}
-        
-    <h5>
-        Tiempo de preparación:
-    </h5>
-    <p class="center">
-        {{ receta.hora }}hrs {{ receta.minuto }}min
-    </p>
-    <h5>
-        Ingredientes:
-    </h5>
-    {{ receta.ingredientes|linebreaks }}
-    {{receta.cantidad}}
-    <h5>
-        Instrucciones:
-    </h5>
-    {{ receta.instrucciones|linebreaks }}
+    <h1>Detalles de la Receta</h1>
+    <h2>{{ object.nombre }}</h2>
+    <p><strong>Descripción:</strong> {{ object.descripcion }}</p>
+    <p><strong>Tiempo de preparación:</strong> {{ object.hora }} hora(s) y {{ object.minuto }} minuto(s)</p>
+    <p><strong>Instrucciones:</strong> {{ object.instrucciones }}</p>
+
+    <h3>Ingredientes</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Ingrediente</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ingrediente in ingredientes %}
+            <tr>
+                <td>{{ ingrediente.insumo.nombre }}</td>
+                <td>{{ ingrediente.cantidad }} {{ ingrediente.insumo.unidad }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Valores Nutricionales Totales</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Calorías (kcal)</th>
+                <th>Proteínas (g)</th>
+                <th>Lípidos (g)</th>
+                <th>Carbohidratos (g)</th>
+                <th>Fibra (g)</th>
+                <th>Vitamina A (μg)</th>
+                <th>Vitamina C (mg)</th>
+                <th>Hierro (mg)</th>
+                <th>Calcio (mg)</th>
+                <th>Sodio (mg)</th>
+                <th>Potasio (mg)</th>
+                <th>Fósforo (mg)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ valores_nutricionales.energia|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.proteina|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.lipidos|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.hidratos_de_carbono|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.fibra|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.vitamina_a|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.acido_ascorbico|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.hierro|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.calcio|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.sodio|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.potasio|floatformat:2 }}</td>
+                <td>{{ valores_nutricionales.fosforo|floatformat:2 }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{% url 'lista_recetas' %}">Volver a la lista de recetas</a>
 
 </div>
 {% endblock contenido %}

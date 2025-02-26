@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Nuevo Catálogo
+{% endblock titulo %}
+    
+
+{% block contenido %}
+    <!-- Nuevo Catalogo -->
+    <h1 style="text-align: center;">Nuevo Catálogo</h1>
+    <!-- Formulario para crear un nuevo catalogo -->
+    <form method="post" class="form">
+        <!-- Token de seguridad CSRF -->
+        {% csrf_token %}
+        {{form.as_p}}
+        <!-- Botón para enviar el formulario -->
+        <button class="btn btn-success" type="submit">Agregar</button>
+        <!-- Botón para cancelar el formulario -->
+        <a class="btn btn-warning" href="">Cancelar</a>
+    </form>
+
+{% endblock contenido %}

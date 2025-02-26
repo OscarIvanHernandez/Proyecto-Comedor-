@@ -1,78 +1,201 @@
 {% extends 'base.html' %}
 
 {% block titulo %}
-    <!-- {{accion}} receta -->
+    {{ accion }} receta
 {% endblock titulo %}
-    
+<style>
+    .button-container {
+        display: flex; /* Alinea los botones en una línea */
+        gap: 10px; /* Espacio entre los botones */
+        margin-top: 10px; /* Margen superior opcional */
+    }
 
+    .btn-inline {
+        padding: 8px 12px; /* Ajustar el tamaño del botón */
+        font-size: 14px; /* Cambiar el tamaño de la fuente */
+        cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+    }
+
+    .btn-default {
+        padding: 8px 12px; /* Ajustar el tamaño del botón */
+        font-size: 14px; /* Cambiar el tamaño de la fuente */
+        cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+    }
+    
+    #ingredientes-container .ingrediente-item {
+    margin-bottom: 10px; /* Ajusta según lo necesario */   
+    }
+
+    .ingrediente-item select,
+    .ingrediente-item input {
+        margin: 0; /* Elimina márgenes internos */
+        padding: 5px; /* Ajusta el padding si es necesario */
+    }
+</style>
 {% block contenido %}
-    <h1>{{accion}} receta</h1>
-    <form method="post" enctype="multipart/form-data" id="form">
-        {% csrf_token %}
-        {{form.as_p}}
-        <!-- Renderizar el formulario en línea -->
-        {% comment %} {{ formset_ingredientes.management_form }} {% endcomment %}
-        {% comment %} {% for formset_form in formset_ingredientes.forms %}
-            {{ formset_form.as_table }}
-        {% endfor %} {% endcomment %}
-        <div id="ingredientes-extra">
-            <!-- Aquí se agregarán dinámicamente los campos de ingredientes -->
+<h1>{{ accion }} receta</h1>
+<form method="post" enctype="multipart/form-data" id="form">
+    {% csrf_token %}  <!-- Token de seguridad CSRF para proteger contra ataques Cross-Site Request Forgery -->
+    {{ form.as_p }}  <!-- Renderiza todos los campos del formulario como párrafos -->
+
+
+    {% if ingredientes_relacionados %}
+        <h3>Ingredientes actuales</h3>
+        <div id="ingredientes-actuales-container">
+            {% for ingrediente in ingredientes_relacionados %}
+            <div class="ingrediente-item" data-id="{{ ingrediente.id }}">
+                <select name="ingredientes[]" class="form-control">
+                    <option value="{{ ingrediente.insumo.id }}" selected>
+                        {{ ingrediente.insumo.nombre }}
+                    </option>
+                    {% for insumo in ingredientes_disponibles %}
+                        {% if insumo.id != ingrediente.insumo.id %}
+                            <option value="{{ insumo.id }}">{{ insumo.nombre }}</option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+                <input type="number" name="cantidad[]" class="form-control" value="{{ ingrediente.cantidad }}" placeholder="Cantidad">
+                <!-- Botón o checkbox para eliminar -->
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-danger eliminar-insumo mb-3">Eliminar</button>
+                </div>
+                <input type="hidden" name="ingrediente_ids[]" value="{{ ingrediente.id }}">
+            </div>
+            {% endfor %}
         </div>
-        <button type="button" id="agregar-ingrediente">Agregar Ingrediente</button>
-        <button class="btn btn-block button-default" type="submit">
-           {% if accion == 'Nueva' %}
-                Agregar
-            {% else %}
-                Guardar
-           {% endif %} 
-        </button>
-    </form>
+    {% endif %}
+
+    <!-- Contenedor para ingredientes adicionales -->
+    <h3>Agregar Ingredientes</h3>
+    <div id="ingredientes-nuevos-container">
+        <div class="ingrediente-item-agregar">
+            <select name="ingredientes[]" class="form-control">
+                <option value="" disabled selected="">Selecciona un insumo</option>
+                {% for ingrediente in ingredientes_disponibles %}
+                    <option value="{{ ingrediente.id }}" data-unidad="{{ ingrediente.unidad }}">{{ ingrediente.nombre }}</option>
+                {% endfor %}
+            </select>
+            <input type="number" name="cantidad[]" class="form-control" placeholder="Cantidad">
+            <div class="d-flex justify-content-end">
+                <button type="button" class="btn btn-danger eliminar-ingrediente mb-3">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" id="agregar-ingrediente" class="btn btn-secondary mb-3">Agregar otro ingrediente</button>
+
+        <!-- Contenedor para los botones de acción -->
+        <div class="d-flex justify-content-center button-container">
+            <!-- Botón de envío del formulario -->
+            <button class="btn btn-block button-default" type="submit">
+                {% if accion == 'Nueva' %}
+                    Agregar receta
+                {% else %}
+                    Editar receta
+                {% endif %}
+            </button>
+        </div>
+</form>
 {% endblock contenido %}
 
 {% block scripts %}
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('agregar-ingrediente').addEventListener('click', function() {
-            var ingredientesExtra = document.getElementById('ingredientes-extra');
-            var divIngrediente = document.createElement('div');
-            divIngrediente.classList.add('ingrediente');
-
-            // Buscar el select de ingredientes dentro del formulario
-            var selectIngredientes = document.querySelector('select[name="ingredientes"]');
-            var ingredientesSeleccionados = document.querySelectorAll('.ingrediente select');
-
-            // Remover las opciones ya seleccionadas
-            for (var i = 0; i < ingredientesSeleccionados.length; i++) {
-                var opcionSeleccionada = ingredientesSeleccionados[i].value;
-                for (var j = 0; j < selectIngredientes.options.length; j++) {
-                    if (selectIngredientes.options[j].value == opcionSeleccionada) {
-                        selectIngredientes.options[j].disabled = true;
-                        break;
-                    }
+    // Función para actualizar el placeholder dinámico
+    function actualizarPlaceholder(select) {
+        select.addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const unidad = selectedOption.getAttribute('data-unidad');
+            const ingredienteItem = this.closest('.ingrediente-item-agregar');
+            
+            if (ingredienteItem) {
+                const inputCantidad = ingredienteItem.querySelector('input[name="cantidad[]"]');
+                if (inputCantidad) {
+                    inputCantidad.placeholder = `Cantidad (${unidad})`;
                 }
             }
-
-            // Clonar el select de ingredientes
-            var nuevoSelectIngredientes = selectIngredientes.cloneNode(true);
-
-            // Restablecer opciones deshabilitadas
-            for (var i = 0; i < selectIngredientes.options.length; i++) {
-                selectIngredientes.options[i].disabled = false;
+        });
+    }
+    // Función para agregar el evento de eliminación al botón "Eliminar"
+    function agregarEventoEliminar(boton) {
+        boton.addEventListener('click', function() {
+            const ingredienteItem = this.closest('.ingrediente-item-agregar');
+            if (ingredienteItem) {
+                ingredienteItem.remove(); // Eliminar el campo correspondiente
             }
+        });
+    }
 
-            // Crear input de cantidad
-            var inputCantidad = document.createElement('input');
-            inputCantidad.type = 'number';
-            inputCantidad.name = 'cantidad';
-            inputCantidad.placeholder = 'Cantidad';
+    // Inicializar los selects existentes
+    document.querySelectorAll('select[name="ingredientes[]"]').forEach(actualizarPlaceholder);
+    // Inicializar los botones "Eliminar" existentes
+    document.querySelectorAll('.eliminar-ingrediente').forEach(agregarEventoEliminar);
+    // Manejar el botón "Agregar otro ingrediente"
+    document.getElementById('agregar-ingrediente').addEventListener('click', function() {
+        // Seleccionar el contenedor de nuevos ingredientes
+        const container = document.getElementById('ingredientes-nuevos-container');
 
-            // Agregar select e input al div de ingrediente
-            divIngrediente.appendChild(nuevoSelectIngredientes);
-            divIngrediente.appendChild(inputCantidad);
+        // Clonar un campo de ejemplo
+        const item = document.querySelector('.ingrediente-item-agregar').cloneNode(true);
 
-            // Agregar div de ingrediente a ingredientes-extra
-            ingredientesExtra.appendChild(divIngrediente);
+        // Limpiar valores del nuevo campo
+        const select = item.querySelector('select[name="ingredientes[]"]');
+        const input = item.querySelector('input[name="cantidad[]"]');
+        const eliminarBoton = item.querySelector('.eliminar-ingrediente');
+
+        if (select) select.value = '';
+        if (input) input.value = '';
+
+        // Agregar el nuevo campo al contenedor
+        container.appendChild(item);
+
+        // Actualizar el placeholder dinámico para el nuevo select
+        actualizarPlaceholder(select);
+
+        // Agregar evento de eliminación al nuevo botón
+        if (eliminarBoton) {
+            agregarEventoEliminar(eliminarBoton);
+        }
+
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Manejar la eliminación de insumos actuales
+        document.querySelectorAll('.eliminar-insumo').forEach(function (boton) {
+            boton.addEventListener('click', function () {
+                const ingredienteItem = this.closest('.ingrediente-item');
+                if (ingredienteItem) {
+                    const ingredienteId = ingredienteItem.getAttribute('data-id');
+                    
+                    // Asegurarse de que el ID es válido
+                    if (ingredienteId && !isNaN(ingredienteId)) {
+                        // Crear un campo oculto para enviar el ID al backend
+                        const inputHidden = document.createElement('input');
+                        inputHidden.type = 'hidden';
+                        inputHidden.name = 'eliminar_ingredientes[]';
+                        inputHidden.value = ingredienteId;
+
+                        // Añadir el campo oculto al formulario
+                        document.getElementById('form').appendChild(inputHidden);
+
+                        // Ocultar el ingrediente en el frontend
+                        ingredienteItem.style.display = 'none';
+                    } else {
+                        console.error('Ingrediente ID no válido:', ingredienteId);
+                    }
+                }
+            });
         });
     });
+
 </script>
 {% endblock scripts %}
+
+<p>
+    <label for="ingredientes">ingredientes:</label>
+    <select id="id_ingredientes" name="ingredientes" multiple="">
+        <option value="1">arroz</option>
+        <option value="2">papa</option>
+        <option value="3">sal</option>
+    </select>
+</p>

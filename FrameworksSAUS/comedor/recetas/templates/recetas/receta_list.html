@@ -5,75 +5,86 @@
 {% endblock titulo %}
 
 {% block contenido %}
-    <h1 style="text-align: center;">
-        Catálogo de recetas
-    </h1>
+<h1 style="text-align: center;">
+    Catálogo de recetas
+</h1>
 
-    <form class="form navbar-search"
-        action="{% url 'buscar_receta' %}" method="post" id="form">
-        {% csrf_token %}
+<!-- Formulario de búsqueda de recetas -->
+<form class="form navbar-search" action="{% url 'buscar_receta' %}" method="post" id="form">
+    {% csrf_token %}  <!-- Token de seguridad CSRF -->
+    <table class="table">
+        <tr>
+            <!-- Checkbox para seleccionar todas las recetas en la lista -->
+            <td>
+                <input type="checkbox" name="todos" id="todos">
+            </td>
+            <!-- Campo de búsqueda para el nombre de la receta -->
+            <td>{{form.nombre}}</td>
+            <!-- Campo para filtrar por horas de preparación -->
+            <td>{{form.hora}}</td>
+            <!-- Campo para filtrar por minutos de preparación -->
+            <td>{{form.minuto}}</td>
+            <!-- Botón para enviar el formulario de búsqueda -->
+            <td>
+                <input class="btn button-default" type="submit" value="Buscar">
+                <!-- Campo oculto para la paginación de resultados -->
+                <input type="hidden" name="page" id="page" value="1">
+            </td>
+        </tr>
+    </table>
+</form>
 
-        <table class="table">
-            <tr>
-                <td>
-                    <input type="checkbox" name="todos" id="todos">
-                </td>
-                <td>{{form.nombre}}</td>
-                <td>{{form.hora}}</td>
-                <td>{{form.minuto}}</td>
-                <td>
-                    <input class="btn button-default" type="submit" value="Buscar">
-                    <input type="hidden" name="page" id="page" value="1">
-                </td>
-            </tr>
-        </table>
-    </form>
-
-    <form action="{% url 'eliminar_todas' %}" method="post">
-        {% csrf_token %}
-        <div id="recetas-container" class="recipe-cards-container">
-            {% for receta in object_list %}
-            <div class="recipe-card">
-                <div class="col-auto pr-3">
-                    <input type="checkbox" name="pk_list[]" value="{{ receta.id }}">
-                    {% if receta.imagen %}
-                    <img class="img-lg rounded" src="{{ receta.imagen.url }}" alt="Foto de platillo">
-                    {% else %}
-                    <p>No hay imagen disponible</p>
-                    {% endif %}
-                </div>
-                <h4>
-                    {{ receta.nombre }}
-                </h4>
-                <p>
-                    {{ receta.descripcion }}
-                </p>
-                <p>
-                    Tiempo: {{ receta.hora }}hrs {{ receta.minuto }}min
-                </p>
-                <div class="col-auto">
-                    <a class="btn button button-default btn-with-icon" href="{% url 'editar_receta' receta.id %}">
-                        Editar
-                        <i class="fas fa-edit"></i>
-                    </a>
-                    <a class="btn button button-alert btn-with-icon" href="{% url 'eliminar_receta' receta.id %}">
-                        Eliminar
-                        <i class="fas fa-trash-alt"></i>
-                    </a>
-                    <a class="btn button button-secondary btn-with-icon" href="{% url 'receta_detail' receta.id %}">
-                        Detalle
-                        <i class="fas fa-eye"></i>
-                    </a>
-                </div>
+<!-- Formulario para la eliminación masiva de recetas seleccionadas -->
+<form action="{% url 'eliminar_todas' %}" method="post">
+    {% csrf_token %}
+    <div id="recetas-container" class="recipe-cards-container">
+        {% for receta in object_list %}
+        <!-- Tarjeta de receta individual -->
+        <div class="recipe-card">
+            <div class="col-auto pr-3">
+                <!-- Checkbox para seleccionar la receta para eliminación masiva -->
+                <input type="checkbox" name="pk_list[]" value="{{ receta.id }}">
+                <!-- Imagen de la receta o mensaje en caso de que no exista -->
+                {% if receta.imagen %}
+                <img class="img-lg rounded" src="{{ receta.imagen.url }}" alt="Foto de platillo">
+                {% else %}
+                <p>No hay imagen disponible</p>
+                {% endif %}
             </div>
-            {% endfor %}
+            <!-- Nombre de la receta -->
+            <h4>{{ receta.nombre }}</h4>
+            <!-- Descripción de la receta -->
+            <p>{{ receta.descripcion }}</p>
+            <!-- Tiempo total de preparación en horas y minutos -->
+            <p>Tiempo: {{ receta.hora }}hrs {{ receta.minuto }}min</p>
+            <div class="col-auto">
+                <!-- Botón para editar la receta -->
+                <a class="btn button button-default btn-with-icon" href="{% url 'editar_receta' receta.id %}">
+                    Editar
+                    <i class="fas fa-edit"></i>
+                </a>
+                <!-- Botón para eliminar la receta individualmente -->
+                <a class="btn button button-alert btn-with-icon" href="{% url 'eliminar_receta' receta.id %}">
+                    Eliminar
+                    <i class="fas fa-trash-alt"></i>
+                </a>
+                <!-- Botón para ver los detalles de la receta -->
+                <a class="btn button button-secondary btn-with-icon" href="{% url 'receta_detail' receta.id %}">
+                    Detalle
+                    <i class="fas fa-eye"></i>
+                </a>
+            </div>
         </div>
+        {% endfor %}
+    </div>
 
-        <button class="btn button button-alert btn-with-icon" type="submit">
-            <i class="fas fa-trash-alt"></i>
-            Eliminar seleccionados
-        </button>
-    </form>
+    <!-- Botón para eliminar todas las recetas seleccionadas -->
+    <button class="btn button button-alert btn-with-icon" type="submit">
+        <i class="fas fa-trash-alt"></i>
+        Eliminar seleccionados
+    </button>
+</form>
+
 {% endblock contenido %}
 
 {% block scripts %}

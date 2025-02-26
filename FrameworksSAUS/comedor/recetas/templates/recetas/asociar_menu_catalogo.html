@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Asociar Menú a Catálogo
+{% endblock titulo %}
+
+{% block contenido %}
+<h1>Asociar Menú a Catálogo - {{ catalogo.fecha }}</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <!-- Botón para enviar el formulario-->
+  <button type="submit">Guardar</button>
+  <!-- Botón para cancelar y regresar a la vista anterior -->
+  <a href="{% url 'list_catalogos' %}">
+    <button type="button">Cancelar</button>
+  </a>
+</form>
+{% endblock contenido %}

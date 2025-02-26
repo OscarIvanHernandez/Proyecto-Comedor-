@@ -5,16 +5,21 @@
 {% endblock titulo %}
 
 {% block contenido %}
+    <!-- Formulario para la confirmacion de la receta -->
     <form method="post" id="form">
+        <!-- Token de seguridad CSRF -->
         {% csrf_token %}
+        <!-- Confirmacion -->
         <h5>
             ¿Estás seguro de querer eliminar la receta {{object.nombre}}?
         </h5>
         {{form}}
+        <!-- Botón para enviar el formulario -->
         <button  class="btn button-alert btn-with-icon" type="submit">
             <i class="fas fa-trash-alt"></i>
             Eliminar
         </button>
+        <!-- Botón para cancelar el formulario -->
         <a class="btn button-default btn-with-icon" href="{% url 'lista_recetas' %}">
             <i class="fas fa-ban"></i>
             Cancelar

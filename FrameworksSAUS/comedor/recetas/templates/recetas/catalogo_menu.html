@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Catálogos de menús
+{% endblock titulo %}
+
+{% block contenido %}
+<h1 style="text-align: center;">
+    Catálogo de menús
+</h1>
+
+<!-- Formulario para agregar un catálogo -->
+<form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100" method="post">
+   
+    <!-- Botón para abrir el modal de agregar catálogo -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#catalogoModal">Agregar catálogo</button>
+    <br><br>
+
+    <!-- Iteración sobre los catálogos existentes -->
+    {% for catalogo in catalogos %}
+
+    <div class="catalogo-container mb-4">
+        <h3>{{ catalogo.fecha_inicio }} - {{catalogo.fecha_fin}}</h3>
+
+        
+        <a class="btn btn-sm btn-danger"  href="{% url 'eliminar_catalogo' catalogo.id %}">
+            Eliminar Catalogo
+            </a>
+        <hr>
+        
+        <!-- Verificación si el catálogo tiene menús asociados -->
+        {% if catalogo.menuSemanal.all %}
+        <div class="menus-container row">
+            {% for menu in catalogo.menuSemanal.all %}
+            <div class="col-xl-auto col-md-6 mb-4">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col">
+                                <div class="text-lg font-weight-bold text-primary mb-1">
+                                    Menú del:
+                                </div>
+                                <div class="text-lg font-weight-bold text-success text-uppercase mb-1">
+                                    {{ menu.fecha_inicio }}
+                                </div>
+                                <div class="col-auto">
+                                    <br><br>
+                                    <!-- Botón para eliminar un menú de un catálogo -->
+                                    <a class="btn btn-sm btn-danger" href="{% url 'eliminar_menu_catalogo' catalogo.id menu.id %}">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Mensaje si no hay menús en el catálogo -->
+        <p>No hay menus en este catálogo.</p>
+        {% endif %}
+        <br><br>
+        <!-- Botón para agregar un menú al catálogo -->
+        <a class="btn btn-primary btn-sm" href="{% url 'asociar_menu_catalogo' catalogo.id %}">Agregar menu</a>
+    </div>
+    <hr>
+    <br><br>
+    {% endfor %}
+</form>
+
+<!-- Modal para agregar un nuevo catálogo -->
+<div class="modal fade" id="catalogoModal" tabindex="-1" aria-labelledby="catalogoMenuModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="catalogoMenuModal">Nuevo catálogo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <!-- Formulario para crear un nuevo catálogo -->
+            <form action="{% url 'nuevo_catalogo' %}" class="form" id="formNuevoCatalogo" method="post">
+                {% csrf_token %}
+                {{form.as_p}}
+                <div class="modal-footer">
+                    <!-- Botones para cerrar o guardar el formulario -->
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Indicador de carga para la paginación -->
+<div id="pagination-loader" style="display: none;">
+    <p>Loading...</p>
+</div>
+{% endblock contenido %}
+
+{% block scripts %}
+<script>
+    // Envío del formulario de nuevo catálogo usando AJAX
+    $("#formNuevoCatalogo").submit(function (e) {
+        e.preventDefault();  // Prevenir el comportamiento por defecto del formulario
+        var form = $(this);
+        var url = form.attr("action");
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: form.serialize(),
+            success: function (data) {
+                console.log(data);
+                if (data.ok) {
+                    // Si la creación fue exitosa, recarga la página
+                    alert("Se ha creado un nuevo catalogo correctamente.");
+                    location.reload();  
+                } else {
+                    // Si hubo un error en la creación del catálogo
+                    alert("Error al crear un nuevo catalogo: " + data.error);
+                }
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                // Maneja cualquier error durante la solicitud AJAX
+                console.error("Error en la solicitud AJAX:", textStatus, errorThrown);
+            }
+        });
+    });
+</script>
+{% endblock scripts %}

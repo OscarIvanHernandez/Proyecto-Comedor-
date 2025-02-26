@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Asociar Receta a Menú Semanal
+{% endblock titulo %}
+
+{% block contenido %}
+<h1>Asociar Receta a Menú Semanal - {{ menu.fecha }}</h1>
+<!--Formulario para Guardar la receta en el menu -->
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <!-- Botón para enviar el formulario-->
+  <button type="submit">Guardar</button>
+    <!-- Botón para cancelar y regresar a la vista anterior -->
+  <a href="{% url 'list_menus' %}">
+    <button type="button">Cancelar</button>
+  </a>
+  
+</form>
+{% endblock contenido %}
