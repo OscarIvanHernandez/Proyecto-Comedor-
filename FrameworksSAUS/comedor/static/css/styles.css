@@ -31,6 +31,13 @@ html {
   height: 100%;
 }
 
+html, body{
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 .navbar,
 footer {
   box-shadow: var(--shadow);
@@ -47,6 +54,12 @@ footer {
 .dropdown-menu,
 .navbar {
   overflow: visible;
+  flex: 1;
+}
+
+
+.main-content{
+  flex: 1;
 }
 
 .table td,
