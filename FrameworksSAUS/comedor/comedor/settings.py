@@ -30,7 +30,8 @@ INSTALLED_APPS = [
     'recetas',
     'almacen',
     'usuarios',
-    'recepcion'
+    'recepcion',
+    'comedor'
 ]
 
 MIDDLEWARE = [
